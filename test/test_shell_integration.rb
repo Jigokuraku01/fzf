@@ -873,6 +873,15 @@ class TestBash < TestBase
     tmux.prepare
   end
 
+  def test_ctrl_r_negative_history_index
+    # A missing history count can produce negative indices (#3988).
+    tmux.send_keys ':', :Enter
+    tmux.paste 'fzf() { printf "%s\t%s\n" -3 "echo recalled"; }'
+    tmux.prepare
+    tmux.send_keys 'C-r'
+    tmux.until { |lines| assert_equal 'echo recalled', lines[-1] }
+  end
+
   def test_ctrl_r_delete
     tmux.prepare
     tmux.send_keys 'echo to-keep', :Enter

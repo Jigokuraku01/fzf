@@ -105,7 +105,7 @@ if command -v perl > /dev/null; then
     __fzf_history_delete "$deletefile"
     command rm -f "$deletefile"
     [[ -n $output ]] || return
-    READLINE_LINE=$(command perl -pe 's/^\d*\t//' <<< "$output")
+    READLINE_LINE=$(command perl -pe 's/^(?:-?\d+)?\t//' <<< "$output")
     if [[ -z $READLINE_POINT ]]; then
       echo "$READLINE_LINE"
     else
